@@ -20,6 +20,7 @@ public class EmployeeServiceImpl implements  EmployeeService{
 
     @Override
     public APIResponseDto getEmployeeById(Long id) {
+        String cname;
         Employee employee = employeeRepository.findById(id).get();
 
         /*CompanyDto companyDto = webClient.get()
@@ -31,12 +32,18 @@ public class EmployeeServiceImpl implements  EmployeeService{
 
         CompanyDto companyDto = apiClient.getComByCode(employee.getComCode());
 
+        if (companyDto == null)
+            cname = "Undefined";
+        else
+            cname = companyDto.getComName();
+
+
         EmployeeDto employeeDto = new EmployeeDto(
                 employee.getId(),
                 employee.getFirstName(),
                 employee.getLastName(),
                 employee.getComCode(),
-                companyDto.getComName()
+                cname
         );
 
         APIResponseDto apiResponseDto = new APIResponseDto();
