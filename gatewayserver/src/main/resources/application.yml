@@ -22,7 +22,11 @@ spring:
         locator:
           enabled: false
           #lowerCaseServiceId: true
-
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: "http://127.0.0.1:8090/realms/master/protocol/openid-connect/certs"
 management:
   endpoints:
     web:

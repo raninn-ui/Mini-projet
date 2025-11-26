@@ -1,4 +1,4 @@
-package com.ranine.gatewayserver;
+package com.ranine.gatewayserver.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
